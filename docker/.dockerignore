@@ -1,0 +1,12 @@
+**/venv/
+**/.venv/
+**/__pycache__/
+**/.git/
+**/.gitignore
+../backend/venv/
+../backend/.venv/
+../**/__pycache__/
+../.git/
+
+../backend/venv/
+../backend/.venv/

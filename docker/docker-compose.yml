@@ -1,0 +1,60 @@
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: ../docker/Dockerfile.backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../backend:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:Kajal2026@travel-superapp
+      - ENV_MODE=development
+    depends_on:
+      db:
+        condition: service_healthy
+
+  chatbot:
+    build:
+      context: ../ai-chatbot
+      dockerfile: ../docker/Dockerfile.ai-chatbot
+    ports:
+      - "8051:8051"
+    volumes:
+      - ../chatbot:/app
+    environment:
+      - DATABASE_URL=postgresql://postgres:Kajal2026@localhost:5432/travel-superapp
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: ../docker/Dockerfile
+    ports:
+      - "3000:3000"
+    volumes:
+      - ../frontend:/app
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+
+  db:
+    image: postgres:16-alpine
+    container_name: travel_postgres_db
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=Kajal2026
+      - POSTGRES_DB=postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

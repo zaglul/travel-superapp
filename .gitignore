@@ -1,0 +1,22 @@
+# Block frontend heavy folders
+node_modules/
+frontend/node_modules/
+.next/
+frontend/.next/
+out/
+build/
+
+# Block backend heavy folders
+.venv/
+venv/
+backend/.venv/
+__pycache__/
+backend/__pycache__/
+*.pyc
+
+# Block environment variables and database locks
+.env
+backend/.env
+frontend/.env
+*.db
+*.sqlite3
